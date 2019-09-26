@@ -1,0 +1,67 @@
+:root {
+  --fond: #faf7f0;
+  --carte: #ffffff;
+  --texte: #26221c;
+  --doux: #6d6558;
+  --trait: #e6dfd1;
+  --potiron: #c2500c;
+  --feuille: #2f6b3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 17px/1.5 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem max(1.5rem, calc((100vw - 60rem) / 2));
+  background: var(--carte);
+  border-bottom: 1px solid var(--trait);
+}
+
+.marque { color: var(--potiron); font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+a { color: var(--feuille); }
+nav a { color: var(--texte); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+h1 { margin: 0 0 1.5rem; font-size: 1.9rem; line-height: 1.2; }
+
+.reperes { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.5rem; }
+.reperes div {
+  flex: 1 1 11rem;
+  padding: 1rem 1.25rem;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+}
+dt { color: var(--doux); font-size: .9rem; }
+dd { margin: 0; font-size: 1.5rem; font-weight: 650; white-space: nowrap; }
+.ouvert { color: var(--feuille); }
+.clos { color: var(--potiron); }
+
+.note { padding: .75rem 1rem; background: #eef4ea; border-radius: 10px; }
+.note.pause { background: #fdeedd; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; background: var(--carte); border: 1px solid var(--trait); }
+th, td { padding: .55rem 1rem; border-bottom: 1px solid var(--trait); text-align: left; }
+th { color: var(--doux); font-size: .9rem; font-weight: 600; }
+.montant, .numero { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.numero { width: 4rem; color: var(--doux); }
+
+form { margin: 0 0 1rem; }
+.choix { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+input, select, button { font: inherit; padding: .5rem .75rem; border: 1px solid #b9b0a0; border-radius: 8px; }
+input[type='number'] { width: 6rem; }
+button { margin-top: 1rem; background: var(--feuille); border-color: var(--feuille); color: #fff; cursor: pointer; }
+.choix button { margin-top: 0; }
+button.discret { margin-top: 0; background: transparent; color: var(--feuille); }
+button:disabled { background: #d9d3c7; border-color: #d9d3c7; color: #6d6558; cursor: not-allowed; }

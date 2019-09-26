@@ -1,0 +1,66 @@
+import { estEnPause, lundiDe } from './calendrier.ts';
+import {
+  ecrireCommandes, ecrirePauses, lireCatalogue, lireCommandes, lireFamilles, lirePauses,
+} from './depot.ts';
+import type { Commande, Famille, Ligne } from './types.ts';
+
+/** Participation aux frais, en centimes, par commande distribuée. */
+export const PARTICIPATION = 100;
+
+/** Ce que la famille a commandé pour ce jeudi, ou sa commande habituelle. */
+export function lignesDe(fam: Famille, jeudi: string): Ligne[] {
+  const commande = lireCommandes().find((c) => c.fam === fam.id && c.jeudi === jeudi);
+  return commande ? commande.lignes : fam.habituelle;
+}
+
+/** Les commandes de toutes les familles pour ce jeudi. */
+export function commandesDeLaSemaine(jeudi: string): Commande[] {
+  return lireFamilles().map((fam) => ({ fam: fam.id, jeudi, lignes: lignesDe(fam, jeudi) }));
+}
+
+/** Le total des produits d'une commande, en centimes, sans la participation. */
+export function totalFamille(lignes: Ligne[]): number {
+  const catalogue = lireCatalogue();
+  let total = 0;
+  for (const ligne of lignes) {
+    const produit = catalogue.find((p) => p.id === ligne.produit);
+    if (produit) total += produit.prix * ligne.quantite;
+  }
+  return total;
+}
+
+/** Le total des produits de la semaine, en centimes, sans les familles en pause. */
+export function totalSemaine(commandes: Commande[], jeudi: string): number {
+  const pauses = lirePauses();
+  let total = 0;
+  for (const commande of commandes) {
+    if (estEnPause({ id: commande.fam }, jeudi, pauses)) continue;
+    total += totalFamille(commande.lignes);
+  }
+  return total;
+}
+
+/** Le nombre de commandes à distribuer, sans les familles en pause. */
+export function nombreDeCommandes(commandes: Commande[], jeudi: string): number {
+  const pauses = lirePauses();
+  return commandes.filter(
+    (commande) => commande.lignes.length > 0 && !estEnPause({ id: commande.fam }, jeudi, pauses),
+  ).length;
+}
+
+export function enregistrerCommande(fam: Famille, jeudi: string, lignes: Ligne[]): void {
+  const autres = lireCommandes().filter((c) => c.fam !== fam.id || c.jeudi !== jeudi);
+  const gardees = lignes.filter((ligne) => ligne.quantite !== 0);
+  ecrireCommandes([...autres, { fam: fam.id, jeudi, lignes: gardees }]);
+}
+
+/** Met la semaine en pause, ou la reprend si elle l'était déjà. */
+export function basculerPause(fam: Famille, jeudi: string): void {
+  const lundi = lundiDe(jeudi);
+  const pauses = lirePauses();
+  if (estEnPause(fam, lundi, pauses)) {
+    ecrirePauses(pauses.filter((pause) => pause.fam !== fam.id || pause.lundi !== lundi));
+  } else {
+    ecrirePauses([...pauses, { fam: fam.id, lundi }]);
+  }
+}
