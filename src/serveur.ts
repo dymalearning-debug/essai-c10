@@ -48,6 +48,7 @@ function maCommande({ maintenant, id, parametres }: Demande): Reponse {
     code: 200,
     corps: pageFamille({
       fam,
+      jeudi,
       catalogue: lireCatalogue(),
       lignes: lignesDe(fam, jeudi),
       ouverte: estOuverte(jeudi, maintenant),

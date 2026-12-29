@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { clotureDe, estOuverte, jeudiDe, lundiDe } from '../src/calendrier.ts';
+import { clotureDe, estOuverte, jeudiDe, libelleSemaine, lundiDe } from '../src/calendrier.ts';
 
 test('la distribution est celle du prochain jeudi', () => {
   assert.equal(jeudiDe('2027-01-11T09:00'), '2027-01-14');
@@ -26,4 +26,10 @@ test('on commande jusqu’à 20 h 00, pas à 20 h 00 pile', () => {
     { nom: 'Nguyen', heure: '2027-01-12T20:00', ouverte: false },
   ];
   for (const fam of familles) assert.equal(estOuverte('2027-01-14', fam.heure), fam.ouverte, fam.nom);
+});
+
+// libelleSemaine : le 14 janvier 2027 donne « jeudi 14 janvier », le 1er avril « jeudi 1er avril »
+test('libelleSemaine renvoie le jeudi en toutes lettres', () => {
+  assert.equal(libelleSemaine('2027-01-14'), 'jeudi 14 janvier');
+  assert.equal(libelleSemaine('2027-04-01'), 'jeudi 1er avril');
 });

@@ -33,6 +33,12 @@ export function clotureDe(jeudi: string): string {
   return `${decaler(jeudi, -2)}T20:00`;
 }
 
+/** Le jeudi en toutes lettres : « jeudi 1er avril ». */
+export function libelleSemaine(jeudi: string): string {
+  const date = new Date(`${jeudi}T00:00:00Z`);
+  return date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }).replace(' 1 ', ' 1er ');
+}
+
 /** Peut-on encore commander pour ce jeudi ? À 20 h 00 pile, c'est clos. */
 export function estOuverte(jeudi: string, maintenant: string): boolean {
   return maintenant < clotureDe(jeudi);

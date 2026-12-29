@@ -1,4 +1,5 @@
 import { PARTICIPATION, totalFamille } from './commandes.ts';
+import { libelleSemaine } from './calendrier.ts';
 import type { Commande, Famille, Ligne, Produit } from './types.ts';
 
 const FORMAT_EUROS = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -50,7 +51,7 @@ type Accueil = { jeudi: string; cloture: string; ouverte: boolean; familles: Fam
 
 export function pageAccueil({ jeudi, cloture, ouverte, familles, enPause }: Accueil): string {
   const choix = familles.map((fam) => `<option value="${fam.id}">${echapper(fam.nom)}</option>`);
-  const pauses = enPause > 0 ? `<p class="note">Paniers en pause : ${enPause}.</p>` : '';
+  const pauses = enPause > 0 ? `<p class="note">Paniers en pause pour le ${echapper(libelleSemaine(jeudi))} : ${enPause}.</p>` : '';
   return page('Les commandes de la semaine', `
     <dl class="reperes">
       <div><dt>Distribution</dt><dd>${jourCourt(jeudi)}</dd></div>
@@ -66,10 +67,10 @@ export function pageAccueil({ jeudi, cloture, ouverte, familles, enPause }: Accu
 }
 
 type MaCommande = {
-  fam: Famille; catalogue: Produit[]; lignes: Ligne[]; ouverte: boolean; enPause: boolean; enregistree: boolean;
+  fam: Famille; jeudi: string; catalogue: Produit[]; lignes: Ligne[]; ouverte: boolean; enPause: boolean; enregistree: boolean;
 };
 
-export function pageFamille({ fam, catalogue, lignes, ouverte, enPause, enregistree }: MaCommande): string {
+export function pageFamille({ fam, jeudi, catalogue, lignes, ouverte, enPause, enregistree }: MaCommande): string {
   const bloque = ouverte ? '' : ' disabled';
   const rangees = catalogue.map((produit) => {
     const quantite = lignes.find((ligne) => ligne.produit === produit.id)?.quantite ?? 0;
@@ -81,7 +82,7 @@ export function pageFamille({ fam, catalogue, lignes, ouverte, enPause, enregist
   });
   const total = totalFamille(lignes);
   const resume = enPause
-    ? '<p class="note pause">Votre panier est en pause.</p>'
+    ? `<p class="note pause">Votre panier est en pause pour le ${echapper(libelleSemaine(jeudi))}.</p>`
     : `<dl class="reperes">
       <div><dt>Produits</dt><dd>${euros(total)}</dd></div>
       <div><dt>Participation</dt><dd>${euros(PARTICIPATION)}</dd></div>
