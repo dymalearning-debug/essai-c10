@@ -3,6 +3,7 @@ import { libelleSemaine } from './calendrier.ts';
 import type { Commande, Famille, Ligne, Produit } from './types.ts';
 
 const FORMAT_EUROS = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const COMPARATEUR_NOMS = new Intl.Collator('fr', { sensitivity: 'base' });
 
 /** 360 centimes s'écrivent « 3,60 € ». */
 export function euros(centimes: number): string {
@@ -108,7 +109,10 @@ type Semaine = { familles: Famille[]; catalogue: Produit[]; commandes: Commande[
 
 export function pageSemaine({ familles, catalogue, commandes, total, nombre }: Semaine): string {
   const nomDe = new Map(catalogue.map((produit) => [produit.id, produit.nom]));
-  const rangees = commandes.map((commande) => {
+  const nomFamilleDe = new Map(familles.map((fam) => [fam.id, fam.nom]));
+  const rangees = [...commandes].sort((a, b) =>
+    COMPARATEUR_NOMS.compare(nomFamilleDe.get(a.fam) ?? '', nomFamilleDe.get(b.fam) ?? ''),
+  ).map((commande) => {
     const fam = familles.find((f) => f.id === commande.fam);
     const detail = commande.lignes.map((ligne) => `${ligne.quantite} × ${nomDe.get(ligne.produit) ?? ligne.produit}`);
     return `<tr data-fam="${commande.fam}">
