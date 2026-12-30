@@ -1,0 +1,6 @@
+- N’ajoute aucune dépendance à l’exécution sans me demander d’abord.
+- Représente les montants en centimes entiers ; convertis en euros uniquement pour l’affichage.
+- Avant de dire que le travail est terminé, exécute les tests et vérifie les types ; ils doivent être au vert.
+- Rédige les messages de commit et les titres de pull request en français.
+- Commence chaque message de commit et titre de pull request par le mot de branche approprié : « docs », « corrige » ou « ajoute ».
+- Pour lancer le projet, consulte [docs/lancer.md](../docs/lancer.md).
