@@ -32,9 +32,10 @@ export function totalFamille(lignes: Ligne[]): number {
 /** Le total des produits de la semaine, en centimes, sans les familles en pause. */
 export function totalSemaine(commandes: Commande[], jeudi: string): number {
   const pauses = lirePauses();
+  const lundi = lundiDe(jeudi);
   let total = 0;
   for (const commande of commandes) {
-    if (estEnPause({ id: commande.fam }, jeudi, pauses)) continue;
+    if (estEnPause({ id: commande.fam }, lundi, pauses)) continue;
     total += totalFamille(commande.lignes);
   }
   return total;
@@ -43,8 +44,9 @@ export function totalSemaine(commandes: Commande[], jeudi: string): number {
 /** Le nombre de commandes à distribuer, sans les familles en pause. */
 export function nombreDeCommandes(commandes: Commande[], jeudi: string): number {
   const pauses = lirePauses();
+  const lundi = lundiDe(jeudi);
   return commandes.filter(
-    (commande) => commande.lignes.length > 0 && !estEnPause({ id: commande.fam }, jeudi, pauses),
+    (commande) => commande.lignes.length > 0 && !estEnPause({ id: commande.fam }, lundi, pauses),
   ).length;
 }
 

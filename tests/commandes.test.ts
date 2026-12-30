@@ -3,10 +3,11 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
+import { estEnPause } from '../src/calendrier.ts';
 import {
-  commandesDeLaSemaine, enregistrerCommande, lignesDe, nombreDeCommandes, totalFamille, totalSemaine,
+  basculerPause, commandesDeLaSemaine, enregistrerCommande, lignesDe, nombreDeCommandes, totalFamille, totalSemaine,
 } from '../src/commandes.ts';
-import { lireCatalogue, lireFamilles, utiliserDossier } from '../src/depot.ts';
+import { lireCatalogue, lireFamilles, lirePauses, utiliserDossier } from '../src/depot.ts';
 import { pageSemaine } from '../src/pages.ts';
 
 const copie = mkdtempSync(join(tmpdir(), 'jeudi-potiron-'));
@@ -33,6 +34,28 @@ test('le total de la semaine additionne toutes les familles', () => {
   const commandes = commandesDeLaSemaine('2027-01-21');
   assert.equal(nombreDeCommandes(commandes, '2027-01-21'), 60);
   assert.equal(totalSemaine(commandes, '2027-01-21'), 112740);
+});
+
+test('une famille met sa semaine en pause puis la reprend', () => {
+  const fam = trouver('Nguyen');
+  assert.equal(estEnPause(fam, '2027-01-18', lirePauses()), false);
+  basculerPause(fam, '2027-01-21');
+  assert.equal(estEnPause(fam, '2027-01-18', lirePauses()), true);
+  basculerPause(fam, '2027-01-21');
+  assert.equal(estEnPause(fam, '2027-01-18', lirePauses()), false);
+});
+
+test('le tableau du 14 janvier exclut les trois familles en pause', () => {
+  const jeudi = '2027-01-14';
+  const commandes = commandesDeLaSemaine(jeudi);
+  assert.equal(lirePauses().filter((pause) => pause.lundi === '2027-01-11').length, 3);
+  assert.deepEqual({
+    nombre: nombreDeCommandes(commandes, jeudi),
+    total: totalSemaine(commandes, jeudi),
+  }, {
+    nombre: 57,
+    total: 105580,
+  });
 });
 
 test('une commande enregistrée se voit aussitôt', () => {
