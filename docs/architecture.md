@@ -9,6 +9,8 @@
 - [`calendrier.ts`](../src/calendrier.ts) calcule les dates de distribution et de clôture et vérifie les pauses.
 - [`types.ts`](../src/types.ts) définit les types des produits, familles, commandes, pauses et retraits.
 
+Une semaine est représentée par la date de son jeudi. Dans les pauses, elle est représentée par la date de son lundi.
+
 ## Trajet d'une commande
 
 1. Dans [`pages.ts`](../src/pages.ts), la page famille propose un formulaire contenant une quantité par produit. Son envoi produit une requête `POST /familles/:id/commande`.
