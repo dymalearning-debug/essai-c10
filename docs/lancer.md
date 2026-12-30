@@ -39,6 +39,14 @@ Ouvrir http://localhost:3000 : l'application se comporte comme si nous étions l
 
 Cette option ne crée pas de copie des données : enregistrer une commande ou une pause modifie les fichiers JSON locaux dans `donnees/`, y compris avec une date fixée.
 
+Après un essai, pour annuler les modifications non indexées des fichiers suivis dans `donnees/` :
+
+```sh
+git restore donnees
+```
+
+Attention : cette commande efface aussi les autres modifications non indexées de ces fichiers. Elle ne retire pas les modifications déjà indexées ; vérifier l'état avec `git status` avant de créer un commit.
+
 ## Tests et types
 
 Dans un autre terminal à la racine du projet, ou après avoir arrêté le serveur :
