@@ -42,14 +42,20 @@ test('une commande enregistrée se voit aussitôt', () => {
   assert.equal(totalFamille(lignesDe(fam, '2027-01-21')), 2800);
 });
 
-test('le tableau suit l’ordre des numéros', () => {
+test('le tableau suit l’ordre alphabétique des familles', () => {
+  const familles = lireFamilles();
   const html = pageSemaine({
-    familles: lireFamilles(),
+    familles,
     catalogue: lireCatalogue(),
     commandes: commandesDeLaSemaine('2027-02-11'),
     total: 0,
     nombre: 0,
   });
-  const numeros = [...html.matchAll(/data-fam="(\d+)"/g)].map((trouve) => Number(trouve[1]));
-  assert.deepEqual(numeros, lireFamilles().map((fam) => fam.id));
+  const nomsDe = new Map(familles.map((fam) => [fam.id, fam.nom]));
+  const noms = [...html.matchAll(/data-fam="(\d+)"/g)]
+    .map((trouve) => nomsDe.get(Number(trouve[1])) ?? '');
+  const comparateur = new Intl.Collator('fr', { sensitivity: 'base' });
+  assert.deepEqual(noms, [...noms].sort(comparateur.compare));
+  const diallo = noms.indexOf('Diallo');
+  assert.deepEqual(noms.slice(diallo, diallo + 3), ['Diallo', 'Évrard', 'Fontanel']);
 });
