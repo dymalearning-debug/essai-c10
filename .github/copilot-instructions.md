@@ -1,0 +1,7 @@
+- N’ajoute aucune dépendance à l’exécution sans me demander d’abord.
+- Représente les montants en centimes entiers ; convertis en euros uniquement pour l’affichage.
+- Avant de toucher aux pauses, à la clôture ou aux totaux, lis [docs/metier.md](../docs/metier.md). Une famille met sa semaine en pause avant la clôture. Une semaine en pause ne compte ni dans les quantités, ni dans le total, ni dans la participation.
+- Avant de dire que le travail est terminé, exécute les tests et vérifie les types ; ils doivent être au vert.
+- Rédige les messages de commit et les titres de pull request en français.
+- Commence chaque message de commit et titre de pull request par le mot de branche approprié : « docs », « corrige » ou « ajoute ».
+- Pour lancer le projet, consulte [docs/lancer.md](../docs/lancer.md).

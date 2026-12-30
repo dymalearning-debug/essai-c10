@@ -1,0 +1,59 @@
+# Installer et lancer
+
+Exécuter les commandes dans un terminal, à la racine du projet.
+
+## Installer
+
+Il faut Node.js 24.2 ou une version ultérieure, avec npm. Vérifier les versions :
+
+```sh
+node --version
+npm --version
+```
+
+Installer les dépendances à partir du fichier de verrouillage :
+
+```sh
+npm ci
+```
+
+## Lancer
+
+```sh
+npm start
+```
+
+Ouvrir http://localhost:3000. Choisir une famille sur la page d'accueil ; le lien « Tableau de la semaine » affiche les commandes de la semaine. Pour arrêter le serveur, appuyer sur `Ctrl+C` dans le terminal.
+
+Par défaut, l'application utilise la date et l'heure de Paris et affiche la prochaine distribution du jeudi, jour même compris. Les commandes ferment le mardi à 20 h.
+
+## Ouvrir une semaine précise
+
+Arrêter d'abord le serveur s'il fonctionne, puis le relancer avec une date et une heure au format `AAAA-MM-JJTHH:mm` :
+
+```sh
+npm start -- --aujourdhui 2027-01-11T10:00
+```
+
+Ouvrir http://localhost:3000 : l'application se comporte comme si nous étions le lundi 11 janvier 2027 à 10 h, et affiche la distribution du jeudi 14 janvier. La date reste fixe jusqu'à l'arrêt du serveur. Pour revenir à l'heure réelle, arrêter le serveur et relancer `npm start`.
+
+Cette option ne crée pas de copie des données : enregistrer une commande ou une pause modifie les fichiers JSON locaux dans `donnees/`, y compris avec une date fixée.
+
+Après un essai, pour annuler les modifications non indexées des fichiers suivis dans `donnees/` :
+
+```sh
+git restore donnees
+```
+
+Attention : cette commande efface aussi les autres modifications non indexées de ces fichiers. Elle ne retire pas les modifications déjà indexées ; vérifier l'état avec `git status` avant de créer un commit.
+
+## Tests et types
+
+Dans un autre terminal à la racine du projet, ou après avoir arrêté le serveur :
+
+```sh
+npm test
+npm run types
+```
+
+La première commande exécute les tests ; la seconde vérifie les types TypeScript sans générer de fichiers.
