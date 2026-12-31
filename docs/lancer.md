@@ -57,3 +57,5 @@ npm run types
 ```
 
 La première commande exécute les tests ; la seconde vérifie les types TypeScript sans générer de fichiers.
+
+Les chiffres d'un jeudi se lisent sur la page de la semaine.
