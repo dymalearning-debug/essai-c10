@@ -47,6 +47,16 @@ git restore donnees
 
 Attention : cette commande efface aussi les autres modifications non indexées de ces fichiers. Elle ne retire pas les modifications déjà indexées ; vérifier l'état avec `git status` avant de créer un commit.
 
+## Lire les chiffres d’un jeudi
+
+Sans lancer le serveur, indiquer la date du jeudi au format `AAAA-MM-JJ` :
+
+```sh
+npm run chiffres -- 2027-01-14
+```
+
+Le script affiche le nombre de commandes, le montant des produits hors participation et la quantité de chaque produit. Les familles en pause ne sont pas comptées.
+
 ## Tests et types
 
 Dans un autre terminal à la racine du projet, ou après avoir arrêté le serveur :
